@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio | นายชนัญชิต หอมเกษร - เทคนิคเครื่องกล</title>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            DEFAULT: '#7A1C1C',
+                            dark: '#5C1111',
+                            light: '#9E2A2B',
+                            glow: 'rgba(122, 28, 28, 0.35)'
+                        },
+                        steel: {
+                            950: '#14171A',
+                            900: '#1F2429',
+                            800: '#2D333B',
+                            700: '#3E4651',
+                            400: '#9CA3AF',
+                            200: '#E5E7EB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Blueprint / Technical Grid Background */
+        .blueprint-bg {
+            background-color: #1F2429;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .blueprint-accent {
+            background-image: 
+                linear-gradient(rgba(122, 28, 28, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(122, 28, 28, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Progress Bar Animation */
+        .skill-bar-fill {
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Active Nav Link */
+        .nav-link.active {
+            color: #ffffff;
+            border-bottom: 2px solid #9E2A2B;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1F2429;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7A1C1C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9E2A2B;
+        }
+    </style>
+</head>
+<body class="bg-steel-900 text-steel-200 font-sans antialiased overflow-x-hidden blueprint-bg">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-steel-950/90 backdrop-blur-md border-b border-steel-700/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo / Brand -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-maroon flex items-center justify-center border border-maroon-light/50 shadow-lg group-hover:rotate-45 transition-transform duration-300">
+                        <i class="fa-solid fa-gear text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block text-white font-semibold tracking-wide leading-tight">CHANANCHIT</span>
+                        <span class="block text-[11px] text-steel-400 uppercase tracking-widest">Mechanical Portfolio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+                    <a href="#home" class="nav-link text-steel-400 hover:text-white py-1 transition-colors">หน้าแรก</a>
+                    <a href="#about" class="nav-link text-steel-400 hover:text-white py-1 transition-colors">เกี่ยวกับฉัน</a>
+                    <a href="#skills" class="nav-link text-steel-400 hover:text-white py-1 transition-colors">ทักษะ</a>
+                    <a href="#projects" class="nav-link text-steel-400 hover:text-white py-1 transition-colors">ผลงาน</a>
+                    <a href="#activities" class="nav-link text-steel-400 hover:text-white py-1 transition-colors">กิจกรรม & เกียรติบัตร</a>
+                    <a href="#contact" class="px-4 py-2 rounded-lg bg-maroon hover:bg-maroon-light text-white transition-all shadow-md hover:shadow-maroon/30">ติดต่อ</a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="md:hidden p-2 rounded-lg text-steel-200 hover:bg-steel-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-steel-900 border-b border-steel-700 px-4 pt-2 pb-4 space-y-2">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-steel-200 hover:bg-steel-800 hover:text-white">หน้าแรก</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-steel-200 hover:bg-steel-800 hover:text-white">เกี่ยวกับฉัน</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-steel-200 hover:bg-steel-800 hover:text-white">ทักษะและความสามารถ</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-steel-200 hover:bg-steel-800 hover:text-white">ผลงาน</a>
+            <a href="#activities" class="mobile-link block px-3 py-2.5 rounded-lg text-steel-200 hover:bg-steel-800 hover:text-white">กิจกรรมและเกียรติบัตร</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg bg-maroon text-white text-center font-medium mt-2">ช่องทางติดต่อ</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+            <!-- Decorative Glow -->
+            <div class="absolute top-1/4 -right-24 w-96 h-96 bg-maroon/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 -left-24 w-80 h-80 bg-steel-700/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left: Text Content -->
+                    <div class="lg:col-span-7 text-center lg:text-left reveal active">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-steel-800 border border-maroon/50 text-xs sm:text-sm text-steel-200 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-maroon-light animate-pulse"></span>
+                            E-Portfolio | นักเรียนชั้น ม.6 โรงเรียนธัญรัตน์
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+                            สวัสดีครับ, ผม <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-steel-200 to-maroon-light">นายชนัญชิต หอมเกษร</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-steel-400 font-light mb-4">
+                            Chananchit Homkesorn &bull; <span class="text-white font-medium">Mechanical Engineering Aspirant</span>
+                        </p>
+                        <p class="text-sm sm:text-base text-steel-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                            มีความหลงใหลในกลไก เครื่องยนต์ และงานออกแบบชิ้นส่วนทางวิศวกรรม 
+                            มุ่งมั่นที่จะศึกษาต่อระดับวิชาชีพที่ <strong class="text-white">วิทยาลัยเทคนิคธัญบุรี สาขาเทคนิคเครื่องกล</strong> 
+                            เพื่อพัฒนาทักษะสู่การเป็นช่างเทคนิคและวิศวกรมืออาชีพในอนาคต
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-maroon hover:bg-maroon-light text-white font-medium transition-all shadow-lg hover:shadow-maroon/40 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wrench"></i> ดูผลงานของฉัน
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-steel-800 hover:bg-steel-700 border border-steel-700 text-white font-medium transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-paper-plane"></i> ช่องทางติดต่อ
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Engineer Profile Frame (SVG Illustration) -->
+                    <div class="lg:col-span-5 flex justify-center reveal active">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+                            <!-- Rotating Technical Ring -->
+                            <div class="absolute inset-0 rounded-full border-2 border-dashed border-maroon-light/50 animate-[spin_25s_linear_infinite]"></div>
+                            <div class="absolute inset-3 rounded-full border border-steel-700 bg-steel-800 flex items-center justify-center overflow-hidden shadow-2xl">
+                                <!-- Custom Engineer Avatar SVG -->
+                                <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#2D333B"/>
+                                            <stop offset="100%" stop-color="#14171A"/>
+                                        </linearGradient>
+                                        <linearGradient id="maroonGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#9E2A2B"/>
+                                            <stop offset="100%" stop-color="#5C1111"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="240" height="240" fill="url(#bgGrad)"/>
+                                    <!-- Subtle Grid inside avatar -->
+                                    <path d="M0 60 H240 M0 120 H240 M0 180 H240 M60 0 V240 M120 0 V240 M180 0 V240" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                                    <!-- Background Gear -->
+                                    <g transform="translate(185, 65)" fill="#7A1C1C" opacity="0.45">
+                                        <circle cx="0" cy="0" r="24"/>
+                                        <circle cx="0" cy="0" r="10" fill="#1F2429"/>
+                                    </g>
+                                    <!-- Student Engineer Silhouette / Portrait -->
+                                    <!-- Shoulders / Workshop Shirt -->
+                                    <path d="M40 240 C40 180, 75 162, 120 162 C165 162, 200 180, 200 240 Z" fill="url(#maroonGrad)"/>
+                                    <!-- Shirt Collar & Detail -->
+                                    <path d="M98 162 L120 198 L142 162" fill="#E5E7EB"/>
+                                    <path d="M90 164 L120 205 L150 164" fill="none" stroke="#1F2429" stroke-width="4"/>
+                                    <!-- Neck -->
+                                    <rect x="106" y="138" width="28" height="28" rx="6" fill="#E8BEAC"/>
+                                    <!-- Head -->
+                                    <circle cx="120" cy="110" r="38" fill="#F1C9B8"/>
+                                    <!-- Hair -->
+                                    <path d="M80 105 C78 65, 162 60, 160 105 C154 88, 138 82, 120 84 C102 82, 86 88, 80 105 Z" fill="#1F2429"/>
+                                    <!-- Glasses (Technical style) -->
+                                    <rect x="94" y="102" width="20" height="14" rx="3" fill="none" stroke="#1F2429" stroke-width="2.5"/>
+                                    <rect x="126" y="102" width="20" height="14" rx="3" fill="none" stroke="#1F2429" stroke-width="2.5"/>
+                                    <line x1="114" y1="108" x2="126" y2="108" stroke="#1F2429" stroke-width="2.5"/>
+                                    <!-- Eyes -->
+                                    <circle cx="104" cy="109" r="2.2" fill="#1F2429"/>
+                                    <circle cx="136" cy="109" r="2.2" fill="#1F2429"/>
+                                    <!-- Smile -->
+                                    <path d="M110 128 Q120 135 130 128" fill="none" stroke="#8D5B4C" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Pocket Badge -->
+                                    <rect x="142" y="196" width="24" height="10" rx="2" fill="#1F2429"/>
+                                    <rect x="145" y="199" width="18" height="4" rx="1" fill="#E5E7EB"/>
+                                </svg>
+                            </div>
+                            <!-- Floating Badge -->
+                            <div class="absolute -bottom-2 -right-2 sm:bottom-2 sm:right-2 bg-steel-950 border border-maroon rounded-xl px-3.5 py-2 shadow-xl flex items-center gap-2">
+                                <i class="fa-solid fa-compass-drafting text-maroon-light"></i>
+                                <span class="text-xs font-semibold text-white">ม.6 ธัญรัตน์</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ABOUT ME & EDUCATION ==================== -->
+        <section id="about" class="py-20 bg-steel-800/40 border-y border-steel-700/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-maroon-light text-sm font-semibold uppercase tracking-widest">About Me</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">เกี่ยวกับฉัน & ประวัติการศึกษา</h2>
+                    <div class="w-16 h-1 bg-maroon mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Goal Highlight Card -->
+                    <div class="lg:col-span-5 reveal">
+                        <div class="bg-gradient-to-br from-maroon-dark to-steel-900 rounded-2xl p-6 sm:p-8 border border-maroon-light/40 shadow-2xl blueprint-accent">
+                            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-5">
+                                <i class="fa-solid fa-bullseye text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">เป้าหมายการศึกษาต่อ</h3>
+                            <p class="text-lg font-semibold text-steel-200 mb-4">
+                                วิทยาลัยเทคนิคธัญบุรี <br>
+                                <span class="text-white underline decoration-maroon-light underline-offset-4">สาขาเทคนิคเครื่องกล</span>
+                            </p>
+                            <p class="text-sm text-steel-200/90 leading-relaxed mb-6">
+                                "ผมชื่นชอบการถอดประกอบและศึกษาการทำงานของเครื่องยนต์ตั้งแต่สมัย ม.ต้น 
+                                การได้เห็นชิ้นส่วนกลไกทำงานประสานกันอย่างแม่นยำคือแรงบันดาลใจให้ผมอยากเข้าศึกษาต่อในสายเทคนิคเครื่องกล 
+                                เพื่อฝึกฝนทักษะด้านการซ่อมบำรุง งานเขียนแบบ CAD และการผลิตชิ้นส่วนเครื่องจักรอย่างถูกหลักวิชาการ"
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="bg-steel-950/60 p-3 rounded-lg border border-white/10">
+                                    <span class="block text-steel-400">ระดับปัจจุบัน</span>
+                                    <span class="font-semibold text-white">มัธยมศึกษาปีที่ 6</span>
+                                </div>
+                                <div class="bg-steel-950/60 p-3 rounded-lg border border-white/10">
+                                    <span class="block text-steel-400">ความสนใจหลัก</span>
+                                    <span class="font-semibold text-white">วิศวกรรมเครื่องกล</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Timeline -->
+                    <div class="lg:col-span-7 reveal">
+                        <div class="bg-steel-900 rounded-2xl p-6 sm:p-8 border border-steel-700/70 shadow-xl">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                                <i class="fa-solid fa-graduation-cap text-maroon-light"></i> เส้นทางการศึกษา
+                            </h3>
+                            <div class="relative border-l-2 border-steel-700 ml-3 space-y-8">
+                                <!-- Item 1 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-maroon border-2 border-white"></span>
+                                    <span class="text-xs font-semibold text-maroon-light uppercase tracking-wider">ปัจจุบัน (พ.ศ. 2567 - 2569)</span>
+                                    <h4 class="text-lg font-bold text-white mt-1">ระดับมัธยมศึกษาตอนปลาย (ม.4 - ม.6)</h4>
+                                    <p class="text-steel-400 text-sm">โรงเรียนธัญรัตน์ จ.ปทุมธานี</p>
+                                    <p class="text-steel-400 text-xs mt-1">เข้าร่วมชุมนุมนักประดิษฐ์และกิจกรรมโครงงานวิทยาศาสตร์-เทคโนโลยีอย่างต่อเนื่อง</p>
+                                </div>
+                                <!-- Item 2 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-steel-600 border-2 border-steel-400"></span>
+                                    <span class="text-xs font-semibold text-steel-400 uppercase tracking-wider">พ.ศ. 2564 - 2566</span>
+                                    <h4 class="text-lg font-bold text-white mt-1">ระดับมัธยมศึกษาตอนต้น (ม.1 - ม.3)</h4>
+                                    <p class="text-steel-400 text-sm">โรงเรียนธัญรัตน์ จ.ปทุมธานี</p>
+                                    <p class="text-steel-400 text-xs mt-1">เริ่มสนใจงานช่างพื้นฐาน กลไกเครื่องยนต์ และการเขียนแบบเบื้องต้น</p>
+                                </div>
+                                <!-- Item 3 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-steel-700 border-2 border-steel-500"></span>
+                                    <span class="text-xs font-semibold text-steel-400 uppercase tracking-wider">พ.ศ. 2558 - 2563</span>
+                                    <h4 class="text-lg font-bold text-white mt-1">ระดับประถมศึกษา (ป.1 - ป.6)</h4>
+                                    <p class="text-steel-400 text-sm">โรงเรียนประถมศึกษาในเขตอำเภอธัญบุรี</p>
+                                    <p class="text-steel-400 text-xs mt-1">พื้นฐานการเรียนรู้ด้านคณิตศาสตร์และวิทยาศาสตร์</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. SKILLS SECTION ==================== -->
+        <section id="skills" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-maroon-light text-sm font-semibold uppercase tracking-widest">Capabilities</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">ทักษะและความสามารถ</h2>
+                    <div class="w-16 h-1 bg-maroon mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Category 1: Mechanical & Workshop -->
+                    <div class="bg-steel-800/80 rounded-2xl p-6 sm:p-8 border border-steel-700 reveal hover:border-maroon/60 transition-colors">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-maroon/20 border border-maroon/40 flex items-center justify-center text-maroon-light">
+                                <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">ทักษะด้านช่างและเครื่องกล</h3>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">การใช้เครื่องมือวัดละเอียด (Vernier Caliper / Micrometer)</span>
+                                    <span class="text-maroon-light font-semibold">85%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-maroon to-maroon-light rounded-full" data-width="85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">การซ่อมบำรุงเครื่องยนต์เล็กเบื้องต้น</span>
+                                    <span class="text-maroon-light font-semibold">80%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-maroon to-maroon-light rounded-full" data-width="80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">งานตะไบ งานเจาะ และความปลอดภัยในโรงงาน</span>
+                                    <span class="text-maroon-light font-semibold">88%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-maroon to-maroon-light rounded-full" data-width="88%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">งานเชื่อมไฟฟ้าเบื้องต้น</span>
+                                    <span class="text-maroon-light font-semibold">65%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-maroon to-maroon-light rounded-full" data-width="65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: CAD & Technology -->
+                    <div class="bg-steel-800/80 rounded-2xl p-6 sm:p-8 border border-steel-700 reveal hover:border-maroon/60 transition-colors">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-maroon/20 border border-maroon/40 flex items-center justify-center text-maroon-light">
+                                <i class="fa-solid fa-laptop-code text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">ซอฟต์แวร์และเทคโนโลยี</h3>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">AutoCAD 2D (เขียนแบบวิศวกรรมเบื้องต้น)</span>
+                                    <span class="text-maroon-light font-semibold">75%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-steel-400 to-white rounded-full" data-width="75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">SolidWorks 3D (สร้างแบบจำลองชิ้นส่วน)</span>
+                                    <span class="text-maroon-light font-semibold">70%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-steel-400 to-white rounded-full" data-width="70%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">Arduino & ระบบเซนเซอร์เบื้องต้น</span>
+                                    <span class="text-maroon-light font-semibold">72%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-steel-400 to-white rounded-full" data-width="72%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="text-steel-200">Microsoft Office (Word, Excel, PowerPoint)</span>
+                                    <span class="text-maroon-light font-semibold">85%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-950 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-steel-400 to-white rounded-full" data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PROJECTS / PORTFOLIO ==================== -->
+        <section id="projects" class="py-20 bg-steel-800/40 border-y border-steel-700/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 reveal">
+                    <span class="text-maroon-light text-sm font-semibold uppercase tracking-widest">Portfolio</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">ผลงานและโครงงาน</h2>
+                    <div class="w-16 h-1 bg-maroon mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal">
+                    <button class="filter-btn active px-4 py-2 rounded-lg text-sm font-medium bg-maroon text-white transition-all" data-filter="all">ทั้งหมด</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-steel-800 text-steel-400 hover:text-white border border-steel-700 transition-all" data-filter="cad">งานเขียนแบบ CAD</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-steel-800 text-steel-400 hover:text-white border border-steel-700 transition-all" data-filter="project">โครงงานเครื่องกล</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-steel-800 text-steel-400 hover:text-white border border-steel-700 transition-all" data-filter="maintenance">ซ่อมบำรุง</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8" id="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="project-card bg-steel-900 rounded-2xl overflow-hidden border border-steel-700 hover:border-maroon transition-all duration-300 hover:-translate-y-1.5 shadow-xl reveal" data-category="cad">
+                        <div class="h-48 bg-steel-950 flex items-center justify-center border-b border-steel-700/60 relative overflow-hidden">
+                            <!-- SVG Illustration: 4-Stroke Engine Piston -->
+                            <svg viewBox="0 0 320 160" class="w-full h-full p-4">
+                                <rect width="320" height="160" fill="none"/>
+                                <path d="M20 80 H300 M160 10 V150" stroke="rgba(122,28,28,0.3)" stroke-dasharray="4 4"/>
+                                <!-- Cylinder -->
+                                <rect x="115" y="20" width="90" height="120" rx="6" fill="none" stroke="#9CA3AF" stroke-width="4"/>
+                                <!-- Piston Head -->
+                                <rect x="122" y="38" width="76" height="32" rx="4" fill="#7A1C1C" stroke="#E5E7EB" stroke-width="2"/>
+                                <line x1="122" y1="48" x2="198" y2="48" stroke="#1F2429" stroke-width="3"/>
+                                <line x1="122" y1="56" x2="198" y2="56" stroke="#1F2429" stroke-width="3"/>
+                                <!-- Connecting Rod -->
+                                <line x1="160" y1="70" x2="160" y2="122" stroke="#E5E7EB" stroke-width="8" stroke-linecap="round"/>
+                                <!-- Crankshaft -->
+                                <circle cx="160" cy="122" r="14" fill="#2D333B" stroke="#9E2A2B" stroke-width="3"/>
+                                <circle cx="160" cy="122" r="4" fill="#E5E7EB"/>
+                                <text x="220" y="55" fill="#9CA3AF" font-size="11" font-family="Prompt">PISTON 3D</text>
+                                <text x="220" y="70" fill="#9E2A2B" font-size="10" font-family="Prompt">SOLIDWORKS</text>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-maroon/90 text-white text-[11px] font-medium">3D CAD</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">แบบจำลองลูกสูบเครื่องยนต์ 4 จังหวะ</h3>
+                            <p class="text-sm text-steel-400 mb-4 leading-relaxed">
+                                ออกแบบและขึ้นรูปชิ้นส่วนลูกสูบ ก้านสูบ และเพลาข้อเหวี่ยงด้วยโปรแกรม SolidWorks เพื่อศึกษาจังหวะการทำงานและการเคลื่อนที่ของกลไกภายในกระบอกสูบ
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">SolidWorks</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Assembly</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Motion Study</span>
+                            </div>
+                            <a href="https://github.com/chananchit-mech/4-stroke-engine-cad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-white bg-steel-800 hover:bg-maroon px-4 py-2 rounded-lg border border-steel-700 hover:border-maroon-light transition-all">
+                                <i class="fa-brands fa-github"></i> ดูรายละเอียด / GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card bg-steel-900 rounded-2xl overflow-hidden border border-steel-700 hover:border-maroon transition-all duration-300 hover:-translate-y-1.5 shadow-xl reveal" data-category="project">
+                        <div class="h-48 bg-steel-950 flex items-center justify-center border-b border-steel-700/60 relative overflow-hidden">
+                            <!-- SVG Illustration: Solar RC Car -->
+                            <svg viewBox="0 0 320 160" class="w-full h-full p-4">
+                                <path d="M40 120 H280" stroke="#3E4651" stroke-width="2"/>
+                                <!-- Car Chassis -->
+                                <path d="M75 100 L95 75 H215 L245 100 Z" fill="#2D333B" stroke="#E5E7EB" stroke-width="2"/>
+                                <!-- Solar Panel on top -->
+                                <polygon points="105,68 205,68 195,48 115,48" fill="#7A1C1C" stroke="#E5E7EB" stroke-width="1.5"/>
+                                <line x1="140" y1="48" x2="135" y2="68" stroke="#E5E7EB" stroke-width="1"/>
+                                <line x1="170" y1="48" x2="175" y2="68" stroke="#E5E7EB" stroke-width="1"/>
+                                <!-- Wheels -->
+                                <circle cx="110" cy="108" r="16" fill="#1F2429" stroke="#9CA3AF" stroke-width="3"/>
+                                <circle cx="110" cy="108" r="6" fill="#7A1C1C"/>
+                                <circle cx="210" cy="108" r="16" fill="#1F2429" stroke="#9CA3AF" stroke-width="3"/>
+                                <circle cx="210" cy="108" r="6" fill="#7A1C1C"/>
+                                <text x="20" y="32" fill="#9CA3AF" font-size="11" font-family="Prompt">SOLAR RC PROTOTYPE</text>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-maroon/90 text-white text-[11px] font-medium">โครงงาน</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">รถบังคับพลังงานแสงอาทิตย์ขนาดเล็ก</h3>
+                            <p class="text-sm text-steel-400 mb-4 leading-relaxed">
+                                โครงงานวิทยาศาสตร์ระดับ ม.6 สร้างโครงสร้างตัวรถจากอลูมิเนียมน้ำหนักเบา ขับเคลื่อนด้วยมอเตอร์กระแสตรงและแผงโซลาร์เซลล์ขนาด 6V
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Solar Energy</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">DC Motor</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Gear Ratio</span>
+                            </div>
+                            <a href="https://github.com/chananchit-mech/solar-rc-car" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-white bg-steel-800 hover:bg-maroon px-4 py-2 rounded-lg border border-steel-700 hover:border-maroon-light transition-all">
+                                <i class="fa-brands fa-github"></i> ดูรายละเอียด / GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card bg-steel-900 rounded-2xl overflow-hidden border border-steel-700 hover:border-maroon transition-all duration-300 hover:-translate-y-1.5 shadow-xl reveal" data-category="cad">
+                        <div class="h-48 bg-steel-950 flex items-center justify-center border-b border-steel-700/60 relative overflow-hidden">
+                            <!-- SVG Illustration: AutoCAD Blueprint -->
+                            <svg viewBox="0 0 320 160" class="w-full h-full p-4">
+                                <rect x="30" y="20" width="260" height="120" fill="none" stroke="#3E4651" stroke-width="1"/>
+                                <!-- Flange Orthographic View -->
+                                <circle cx="105" cy="80" r="42" fill="none" stroke="#E5E7EB" stroke-width="2.5"/>
+                                <circle cx="105" cy="80" r="28" fill="none" stroke="#9E2A2B" stroke-width="1.5" stroke-dasharray="5 3"/>
+                                <circle cx="105" cy="80" r="14" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+                                <!-- Bolt holes -->
+                                <circle cx="105" cy="52" r="4" fill="#1F2429" stroke="#E5E7EB" stroke-width="1.5"/>
+                                <circle cx="105" cy="108" r="4" fill="#1F2429" stroke="#E5E7EB" stroke-width="1.5"/>
+                                <circle cx="77" cy="80" r="4" fill="#1F2429" stroke="#E5E7EB" stroke-width="1.5"/>
+                                <circle cx="133" cy="80" r="4" fill="#1F2429" stroke="#E5E7EB" stroke-width="1.5"/>
+                                <!-- Dimension lines -->
+                                <line x1="175" y1="52" x2="255" y2="52" stroke="#9CA3AF" stroke-width="1.5"/>
+                                <line x1="175" y1="108" x2="255" y2="108" stroke="#9CA3AF" stroke-width="1.5"/>
+                                <rect x="190" y="60" width="45" height="40" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+                                <text x="180" y="130" fill="#9E2A2B" font-size="10" font-family="Prompt">Ø84.00 mm</text>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-maroon/90 text-white text-[11px] font-medium">AutoCAD</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">งานเขียนแบบหน้าแปลนและชิ้นส่วนเครื่องกล</h3>
+                            <p class="text-sm text-steel-400 mb-4 leading-relaxed">
+                                ฝึกเขียนแบบภาพฉาย (Orthographic Projection) และภาพตัดของหน้าแปลนท่อ (Pipe Flange) พร้อมกำหนดขนาดและพิกัดความเผื่อตามมาตรฐานสากลด้วย AutoCAD
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">AutoCAD 2D</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Dimensioning</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">ISO Standard</span>
+                            </div>
+                            <a href="https://github.com/chananchit-mech/autocad-mechanical-drafting" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-white bg-steel-800 hover:bg-maroon px-4 py-2 rounded-lg border border-steel-700 hover:border-maroon-light transition-all">
+                                <i class="fa-brands fa-github"></i> ดูรายละเอียด / GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card bg-steel-900 rounded-2xl overflow-hidden border border-steel-700 hover:border-maroon transition-all duration-300 hover:-translate-y-1.5 shadow-xl reveal" data-category="maintenance">
+                        <div class="h-48 bg-steel-950 flex items-center justify-center border-b border-steel-700/60 relative overflow-hidden">
+                            <!-- SVG Illustration: Wrench & Engine Tune-up -->
+                            <svg viewBox="0 0 320 160" class="w-full h-full p-4">
+                                <circle cx="160" cy="80" r="52" fill="#2D333B" stroke="#7A1C1C" stroke-width="4" stroke-dasharray="12 6"/>
+                                <i class="fa-solid fa-wrench"></i>
+                                <!-- Stylized Wrench Path -->
+                                <path d="M125 115 L185 55 C192 48 205 52 208 62 L196 66 L192 78 L204 82 C198 92 185 92 178 85 L125 115 Z" fill="#E5E7EB"/>
+                                <circle cx="132" cy="108" r="5" fill="#1F2429"/>
+                                <text x="160" y="148" text-anchor="middle" fill="#9CA3AF" font-size="11" font-family="Prompt">ENGINE MAINTENANCE</text>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-maroon/90 text-white text-[11px] font-medium">ซ่อมบำรุง</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">การถอดประกอบและบำรุงรักษาเครื่องยนต์เล็ก</h3>
+                            <p class="text-sm text-steel-400 mb-4 leading-relaxed">
+                                ปฏิบัติการตรวจสอบระยะห่างวาล์ว เปลี่ยนถ่ายน้ำมันเครื่อง ล้างคาร์บูเรเตอร์ และตรวจเช็กหัวเทียนของเครื่องยนต์อเนกประสงค์ 4 จังหวะ พร้อมบันทึกคู่มือการดูแลรักษา
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Engine Tune-up</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Feeler Gauge</span>
+                                <span class="px-2.5 py-1 rounded-md bg-steel-800 text-steel-200 text-xs border border-steel-700">Safety</span>
+                            </div>
+                            <a href="https://github.com/chananchit-mech/small-engine-maintenance-log" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-white bg-steel-800 hover:bg-maroon px-4 py-2 rounded-lg border border-steel-700 hover:border-maroon-light transition-all">
+                                <i class="fa-brands fa-github"></i> ดูรายละเอียด / GitHub
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ACTIVITIES & CERTIFICATES ==================== -->
+        <section id="activities" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-maroon-light text-sm font-semibold uppercase tracking-widest">Achievements</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">กิจกรรมและเกียรติบัตร</h2>
+                    <div class="w-16 h-1 bg-maroon mx-auto mt-4 rounded-full"></div>
+                    <p class="text-steel-400 text-sm mt-3">คลิกที่การ์ดเพื่อดูรายละเอียดเกียรติบัตรขยายใหญ่</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Cert 1 -->
+                    <div class="cert-card cursor-pointer bg-steel-800 rounded-xl p-5 border border-steel-700 hover:border-maroon transition-all group reveal"
+                         data-title="เกียรติบัตรการอบรมเขียนแบบวิศวกรรมเบื้องต้น (AutoCAD)"
+                         data-org="คณะวิศวกรรมศาสตร์ (กิจกรรมแนะแนวศึกษาต่อ)"
+                         data-date="สิงหาคม 2568"
+                         data-desc="ผ่านการฝึกอบรมเชิงปฏิบัติการพื้นฐานการเขียนแบบด้วยคอมพิวเตอร์ AutoCAD 2D เป็นเวลา 12 ชั่วโมง สามารถอ่านแบบและเขียนแบบชิ้นส่วนเครื่องกลพื้นฐานได้">
+                        <div class="h-36 rounded-lg bg-steel-900 border border-dashed border-maroon/60 flex flex-col items-center justify-center mb-4 group-hover:bg-maroon/10 transition-colors">
+                            <i class="fa-solid fa-certificate text-4xl text-maroon-light mb-2"></i>
+                            <span class="text-xs text-steel-400">คลิกเพื่อดูรายละเอียด</span>
+                        </div>
+                        <span class="text-xs text-maroon-light font-semibold">สิงหาคม 2568</span>
+                        <h3 class="text-base font-bold text-white mt-1 line-clamp-2">การอบรมเขียนแบบวิศวกรรมเบื้องต้น (AutoCAD)</h3>
+                    </div>
+
+                    <!-- Cert 2 -->
+                    <div class="cert-card cursor-pointer bg-steel-800 rounded-xl p-5 border border-steel-700 hover:border-maroon transition-all group reveal"
+                         data-title="ค่ายเยาวชนนักประดิษฐ์และนวัตกรรมเครื่องกล"
+                         data-org="โรงเรียนธัญรัตน์ จ.ปทุมธานี"
+                         data-date="พฤศจิกายน 2568"
+                         data-desc="เข้าร่วมค่ายพัฒนาทักษะทางวิทยาศาสตร์และเทคโนโลยี ประดิษฐ์ชิ้นงานกลไกขับเคลื่อนพลังงานทดแทนร่วมกับทีม และได้รับรางวัลรองชนะเลิศอันดับ 1">
+                        <div class="h-36 rounded-lg bg-steel-900 border border-dashed border-maroon/60 flex flex-col items-center justify-center mb-4 group-hover:bg-maroon/10 transition-colors">
+                            <i class="fa-solid fa-award text-4xl text-maroon-light mb-2"></i>
+                            <span class="text-xs text-steel-400">คลิกเพื่อดูรายละเอียด</span>
+                        </div>
+                        <span class="text-xs text-maroon-light font-semibold">พฤศจิกายน 2568</span>
+                        <h3 class="text-base font-bold text-white mt-1 line-clamp-2">ค่ายเยาวชนนักประดิษฐ์และนวัตกรรมเครื่องกล</h3>
+                    </div>
+
+                    <!-- Cert 3 -->
+                    <div class="cert-card cursor-pointer bg-steel-800 rounded-xl p-5 border border-steel-700 hover:border-maroon transition-all group reveal"
+                         data-title="เกียรติบัตรจิตอาสาช่างซ่อมบำรุงอุปกรณ์โรงเรียน"
+                         data-org="งานอาคารสถานที่ โรงเรียนธัญรัตน์"
+                         data-date="กุมภาพันธ์ 2569"
+                         data-desc="ปฏิบัติหน้าที่จิตอาสาช่วยตรวจสอบและซ่อมแซมโต๊ะ-เก้าอี้นักเรียน บานพับประตู และอุปกรณ์พื้นฐานภายในอาคารเรียนด้วยความเสียสละ">
+                        <div class="h-36 rounded-lg bg-steel-900 border border-dashed border-maroon/60 flex flex-col items-center justify-center mb-4 group-hover:bg-maroon/10 transition-colors">
+                            <i class="fa-solid fa-handshake-angle text-4xl text-maroon-light mb-2"></i>
+                            <span class="text-xs text-steel-400">คลิกเพื่อดูรายละเอียด</span>
+                        </div>
+                        <span class="text-xs text-maroon-light font-semibold">กุมภาพันธ์ 2569</span>
+                        <h3 class="text-base font-bold text-white mt-1 line-clamp-2">จิตอาสาช่างซ่อมบำรุงอุปกรณ์โรงเรียน</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. CONTACT SECTION ==================== -->
+        <section id="contact" class="py-20 bg-steel-800/40 border-t border-steel-700/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-maroon-light text-sm font-semibold uppercase tracking-widest">Contact</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">ช่องทางติดต่อ</h2>
+                    <div class="w-16 h-1 bg-maroon mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 space-y-4 reveal">
+                        <div class="bg-steel-900 rounded-2xl p-6 border border-steel-700 space-y-5">
+                            <h3 class="text-xl font-bold text-white mb-2">ข้อมูลการติดต่อ</h3>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-maroon/20 text-maroon-light flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-steel-400">อีเมล</span>
+                                    <span class="text-sm text-white font-medium">chananchit.h@example.com</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-maroon/20 text-maroon-light flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-steel-400">เบอร์โทรศัพท์</span>
+                                    <span class="text-sm text-white font-medium">08X-XXX-XXXX (ข้อมูลสมมุติ)</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-maroon/20 text-maroon-light flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-steel-400">GitHub</span>
+                                    <a href="https://github.com/chananchit-mech" target="_blank" rel="noopener noreferrer" class="text-sm text-white hover:text-maroon-light font-medium transition-colors">github.com/chananchit-mech</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-maroon/20 text-maroon-light flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-steel-400">ที่ตั้ง</span>
+                                    <span class="text-sm text-white font-medium">อำเภอธัญบุรี จังหวัดปทุมธานี</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form (Client-side Simulation) -->
+                    <div class="lg:col-span-7 reveal">
+                        <form id="contact-form" class="bg-steel-900 rounded-2xl p-6 sm:p-8 border border-steel-700 space-y-5">
+                            <h3 class="text-xl font-bold text-white mb-2">ส่งข้อความติดต่อ</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs text-steel-400 mb-1.5">ชื่อ-นามสกุล</label>
+                                    <input type="text" id="name" required placeholder="ระบุชื่อของคุณ" class="w-full px-4 py-2.5 rounded-lg bg-steel-950 border border-steel-700 text-white text-sm focus:outline-none focus:border-maroon-light">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs text-steel-400 mb-1.5">อีเมลติดต่อกลับ</label>
+                                    <input type="email" id="email" required placeholder="example@email.com" class="w-full px-4 py-2.5 rounded-lg bg-steel-950 border border-steel-700 text-white text-sm focus:outline-none focus:border-maroon-light">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs text-steel-400 mb-1.5">ข้อความ</label>
+                                <textarea id="message" rows="4" required placeholder="พิมพ์ข้อความที่ต้องการสอบถามหรือติดต่อ..." class="w-full px-4 py-2.5 rounded-lg bg-steel-950 border border-steel-700 text-white text-sm focus:outline-none focus:border-maroon-light resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-lg bg-maroon hover:bg-maroon-light text-white font-medium transition-all shadow-lg flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-paper-plane"></i> ส่งข้อความ
+                            </button>
+                            <!-- Success Feedback Message -->
+                            <div id="form-feedback" class="hidden p-4 rounded-lg bg-emerald-950/80 border border-emerald-600/50 text-emerald-300 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>ส่งข้อความจำลองเรียบร้อยแล้ว! ขอบคุณที่ติดต่อครับ</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-steel-950 border-t border-steel-700/60 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-steel-400 text-center sm:text-left">
+                &copy; 2026 <span class="text-white font-medium">นายชนัญชิต หอมเกษร</span> | E-Portfolio โรงเรียนธัญรัตน์
+            </p>
+            <a href="#home" aria-label="กลับขึ้นด้านบน" class="px-4 py-2 rounded-lg bg-steel-800 hover:bg-maroon text-steel-200 hover:text-white text-sm transition-all flex items-center gap-2 border border-steel-700">
+                <i class="fa-solid fa-arrow-up"></i> กลับขึ้นด้านบน
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== CERTIFICATE MODAL ==================== -->
+    <div id="cert-modal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-steel-900 border border-maroon rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button id="close-modal" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-steel-800 hover:bg-maroon text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-maroon/20 text-maroon-light flex items-center justify-center">
+                    <i class="fa-solid fa-certificate text-2xl"></i>
+                </div>
+                <div>
+                    <span id="modal-date" class="text-xs text-maroon-light font-semibold"></span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white leading-snug"></h3>
+                </div>
+            </div>
+            <div class="p-4 rounded-xl bg-steel-950 border border-steel-700/80 mb-5">
+                <p class="text-xs text-steel-400 mb-1">หน่วยงาน / ผู้จัด:</p>
+                <p id="modal-org" class="text-sm text-white font-medium mb-3"></p>
+                <p class="text-xs text-steel-400 mb-1">รายละเอียด:</p>
+                <p id="modal-desc" class="text-sm text-steel-200 leading-relaxed"></p>
+            </div>
+            <button id="close-modal-btn" class="w-full py-2.5 rounded-lg bg-maroon hover:bg-maroon-light text-white font-medium transition-colors">
+                ปิดหน้าต่าง
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                menuIcon.className = isOpen ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'fa-solid fa-bars text-xl';
+                });
+            });
+
+            // 2. Scroll Reveal & Skill Bar Animation (Intersection Observer)
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Animate skill bars inside the revealed section
+                        const bars = entry.target.querySelectorAll('.skill-bar-fill');
+                        bars.forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        });
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // 3. Portfolio Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button style
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-maroon', 'text-white');
+                        b.classList.add('bg-steel-800', 'text-steel-400', 'border', 'border-steel-700');
+                    });
+                    btn.classList.add('bg-maroon', 'text-white');
+                    btn.classList.remove('bg-steel-800', 'text-steel-400', 'border', 'border-steel-700');
+
+                    const filter = btn.getAttribute('data-filter');
+                    projectCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. Certificate Modal
+            const certModal = document.getElementById('cert-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalOrg = document.getElementById('modal-org');
+            const modalDate = document.getElementById('modal-date');
+            const modalDesc = document.getElementById('modal-desc');
+
+            document.querySelectorAll('.cert-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    modalTitle.textContent = card.getAttribute('data-title');
+                    modalOrg.textContent = card.getAttribute('data-org');
+                    modalDate.textContent = card.getAttribute('data-date');
+                    modalDesc.textContent = card.getAttribute('data-desc');
+                    certModal.classList.remove('hidden');
+                });
+            });
+
+            const closeModal = () => certModal.classList.add('hidden');
+            document.getElementById('close-modal').addEventListener('click', closeModal);
+            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+            certModal.addEventListener('click', (e) => {
+                if (e.target === certModal) closeModal();
+            });
+
+            // 5. Contact Form Client-Side Simulation
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formFeedback.classList.remove('hidden');
+                contactForm.reset();
+                setTimeout(() => {
+                    formFeedback.classList.add('hidden');
+                }, 5000);
+            });
+
+            // 6. Active Navigation Link on Scroll
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
